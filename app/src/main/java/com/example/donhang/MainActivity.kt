@@ -34,12 +34,19 @@ class MainActivity : AppCompatActivity() {
         binding.rvDon.adapter = adapter_2346
         binding.btnThem.setOnClickListener { themDon_2346() }
     }
+
     fun themDon_2346() {
         val ten = binding.edtTenKhach.text.toString().chuanHoaTen_2346()
         val soLuong = binding.edtSoLuong.text.toString().trim().toIntOrNull()
-            ?: return
+        val tenHopLe = ten.length in 2..40
 
-        if (ten.length !in 2..40 || soLuong !in 1..9) return
+        binding.edtTenKhach.error =
+            if (tenHopLe) null else "Tên phải dài 2–40 ký tự"
+        binding.edtSoLuong.error =
+            if (soLuong != null && soLuong in 1..9) null
+            else "Nhập số nguyên từ 1 đến 9"
+
+        if (!tenHopLe || soLuong == null || soLuong !in 1..9) return
 
         soThuTu_2346++
         val don = DonHang(
@@ -57,6 +64,7 @@ class MainActivity : AppCompatActivity() {
         binding.edtTenKhach.error = null
         binding.edtSoLuong.error = null
     }
+
     private fun chonDon_2346(maDon: String) {
         val don = danhSach_2346.find { it.maDon_2346 == maDon } ?: return
         maDangChon_2346 = don.maDon_2346
