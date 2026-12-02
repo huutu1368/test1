@@ -32,8 +32,31 @@ class MainActivity : AppCompatActivity() {
 
         binding.rvDon.layoutManager = LinearLayoutManager(this)
         binding.rvDon.adapter = adapter_2346
+        binding.btnThem.setOnClickListener { themDon_2346() }
     }
+    fun themDon_2346() {
+        val ten = binding.edtTenKhach.text.toString().chuanHoaTen_2346()
+        val soLuong = binding.edtSoLuong.text.toString().trim().toIntOrNull()
+            ?: return
 
+        if (ten.length !in 2..40 || soLuong !in 1..9) return
+
+        soThuTu_2346++
+        val don = DonHang(
+            maDon_2346 = QuyTacDon_2346.taoMaDon_2346(soThuTu_2346),
+            tenKhach_2346 = ten,
+            soLuong_2346 = soLuong,
+            tenVietTat_2346 = ten.vietTatTen_2346(),
+            nhomBanDau_2346 = QuyTacDon_2346.phanLoai_2346(soLuong)
+        )
+
+        danhSach_2346.add(don)
+        adapter_2346.notifyItemInserted(danhSach_2346.lastIndex)
+        binding.edtTenKhach.text.clear()
+        binding.edtSoLuong.text.clear()
+        binding.edtTenKhach.error = null
+        binding.edtSoLuong.error = null
+    }
     private fun chonDon_2346(maDon: String) {
         val don = danhSach_2346.find { it.maDon_2346 == maDon } ?: return
         maDangChon_2346 = don.maDon_2346
